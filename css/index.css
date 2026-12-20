@@ -222,3 +222,181 @@ h3
 	border-right: 1px;
 	border-style: solid;
 }
+
+/* The original inline spacing, shared here so it can adapt on small screens. */
+#u88-4 > span
+{
+	display: block;
+	position: relative;
+	margin: -5px 180px 0 0;
+	text-align: right;
+}
+
+#menuu72 + #white-bg + #content
+{
+	top: 0;
+	margin-top: 2cm;
+}
+
+/* Move the sidebar above the content when the full desktop page won't fit. */
+@media (max-width: 1080px)
+{
+	body
+	{
+		min-width: 0;
+	}
+
+	#page
+	{
+		width: auto;
+		max-width: 870px;
+		height: auto;
+		min-height: 100vh;
+		border-left-style: solid;
+	}
+
+	#white-bg
+	{
+		display: none;
+	}
+
+	#menuu72
+	{
+		display: block;
+		float: none;
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		width: auto;
+		height: auto;
+		margin: 0;
+		border-width: 1px 0;
+	}
+
+	.MenuContainer
+	{
+		position: static;
+		margin: 0;
+		width: auto;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.MenuItem
+	{
+		width: auto;
+		padding: 0;
+		line-height: 1.25;
+	}
+
+	.MenuItem a
+	{
+		display: block;
+		padding: 16px 0;
+		outline-offset: -4px;
+	}
+
+	/* Make the whole cell tappable and keep the underline under the label. */
+	.MenuItem a::before
+	{
+		content: none;
+	}
+
+	.MenuItem a span
+	{
+		position: relative;
+	}
+
+	.MenuItem a span::before
+	{
+		content: "";
+		position: absolute;
+		width: 105%;
+		height: 1.5px;
+		bottom: -3px;
+		left: -2.5%;
+		background-color: white;
+		transform: scaleX(0);
+		transition: transform 0.2s ease-in-out;
+	}
+
+	.MenuItem a.selected span::before,
+	.MenuItem a:hover span::before,
+	.MenuItem a:focus-visible span::before
+	{
+		transform: scaleX(1);
+	}
+
+	#u88-4
+	{
+		display: flow-root;
+		float: none;
+		position: static;
+		width: auto;
+		max-width: 445px;
+		min-height: 215px;
+		margin: 80px 43px 0 auto;
+	}
+
+	#content
+	{
+		float: none;
+		position: static;
+		display: flow-root;
+		width: auto;
+		padding-inline: max(5%, (100% - 720px) / 2);
+	}
+
+	#menuu72 + #white-bg + #content
+	{
+		margin-top: min(2cm, 9vw);
+	}
+}
+
+@media (max-width: 510px)
+{
+	.MenuContainer
+	{
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.MenuItem a
+	{
+		padding: 10px 0;
+	}
+
+	#u88-4
+	{
+		max-width: none;
+		min-height: 0;
+		margin: 8vw 5%;
+	}
+
+	#u88-4 > span
+	{
+		text-align: center;
+		margin: 0;
+	}
+
+	#email
+	{
+		float: none;
+	}
+
+	#profile
+	{
+		display: block;
+		position: static;
+		max-width: 100%;
+		margin: 16px auto 0;
+	}
+}
+
+/* Leave the full screen available for reading in landscape. */
+@media (max-width: 1080px) and (max-height: 480px)
+{
+	#menuu72
+	{
+		position: static;
+	}
+}
